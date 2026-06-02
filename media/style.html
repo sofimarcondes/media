@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interface Adaptável</title>
+    <style>
+        /* --- ESTILOS GERAIS --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            transition: all 0.4s ease; /* Suaviza a transição de cores e tamanhos */
+            color: white;
+        }
+
+        section {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border: none;
+            display: block;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        /* --- MODO DESKTOP (Notebook / Telas Grandes) --- */
+        body {
+            background-color: red;
+            font-size: 30px; /* Letra grande */
+        }
+
+        button {
+            font-size: 20px;
+            padding: 15px 30px;
+            cursor: pointer;
+            border: 2px solid white;
+            background-color: transparent;
+            color: white;
+            border-radius: 0px; /* Botão Quadrado */
+            text-transform: uppercase;
+        }
+
+        /* --- MODO TABLET (Entre 481px e 1024px) --- */
+        @media (max-width: 1024px) and (min-width: 481px) {
+            body {
+                background-color: blue;
+                font-size: 22px; /* Letra média */
+            }
+
+            button {
+                font-size: 18px;
+                padding: 12px 24px;
+                background-color: white;
+                color: blue;
+                border-radius: 12px; /* Botão Arredondado */
+                border: none;
+            }
+        }
+
+        /* --- MODO CELULAR (Até 480px) --- */
+        @media (max-width: 480px) {
+            body {
+                background-color: green;
+                font-size: 16px; /* Letra pequena */
+            }
+
+            button {
+                font-size: 14px;
+                padding: 10px 20px;
+                background-color: #2ecc71;
+                color: white;
+                border-radius: 50px; /* Botão Estilo Pílula */
+                border: 1px solid white;
+                width: 100%; /* Botão ocupa a largura toda no celular */
+            }
+        }
+
+        .resultado {
+            margin-top: 15px;
+            font-weight: bold;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Painel Adaptativo</h1>
+    <p>O estilo muda conforme o dispositivo!</p>
+
+    <section>
+        <label>Idade:</label>
+        <input type="number" id="idade_val">
+        <label>Nível (1-10):</label>
+        <input type="number" id="nivel_val">
+        <button onclick="validarInscricao()">Validar Inscrição</button>
+        <span id="res_inscricao" class="resultado"></span>
+    </section>
+
+    <section>
+        <label>Senha:</label>
+        <input type="password" id="senha_1">
+        <label>Confirmar:</label>
+        <input type="password" id="senha_2">
+        <button onclick="validarSenha()">Checar Segurança</button>
+        <span id="res_senha" class="resultado"></span>
+    </section>
+
+    <section>
+        <label>Nome:</label>
+        <input type="text" id="nome_user">
+        <label><input type="checkbox" id="check_estudante"> Sou Estudante</label>
+        <button onclick="verificarDesconto()">Calcular Entrada</button>
+        <span id="res_desconto" class="resultado"></span>
+    </section>
+
+    <script>
+        // Função de Inscrição
+        function validarInscricao() {
+            let idade = document.getElementById("idade_val").value;
+            let nivel = document.getElementById("nivel_val").value;
+            let out = document.getElementById("res_inscricao");
+
+            if(idade >= 16) {
+                out.innerText = (nivel > 5) ? "Aceito: Categoria PRO" : "Aceito: Iniciante";
+                out.style.color = "#aaffaa";
+            } else {
+                out.innerText = "Recusado: Idade mínima 16";
+                out.style.color = "#ffaaaa";
+            }
+        }
+
+        // Função de Senha
+        function validarSenha() {
+            let s1 = document.getElementById("senha_1").value;
+            let s2 = document.getElementById("senha_2").value;
+            let out = document.getElementById("res_senha");
+
+            if(s1.length >= 8 && s1 === s2) {
+                out.innerText = "Senha válida!";
+                out.style.color = "white";
+            } else {
+                out.innerText = "Erro: Senhas diferentes ou muito curtas.";
+                out.style.color = "yellow";
+            }
+        }
+
+        // Função de Desconto/Entrada
+        function verificarDesconto() {
+            let nome = document.getElementById("nome_user").value;
+            let idade = document.getElementById("idade_val").value; // Reutilizando a idade do campo acima
+            let estudante = document.getElementById("check_estudante").checked;
+            let out = document.getElementById("res_desconto");
+
+            if(nome === "") {
+                out.innerText = "Por favor, digite seu nome.";
+            } else {
+                let msg = (idade > 60 || estudante) ? "Entrada com Desconto!" : "Entrada Inteira.";
+                out.innerText = "Olá " + nome + ", " + msg;
+            }
+        }
+    </script>
+</body>
+</html>
